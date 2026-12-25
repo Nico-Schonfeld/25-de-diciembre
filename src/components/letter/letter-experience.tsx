@@ -13,9 +13,6 @@ export function LetterExperience() {
       <article className="mx-auto w-full max-w-[40rem] px-5 pt-[calc(4.1rem+env(safe-area-inset-top))] pb-6">
         <Reveal>
           <header className="pt-6 pb-4 text-center">
-            <p className="letter-hand text-[1.55rem] text-[#8a4b4b]">
-              para vos mi amor
-            </p>
             <h1 className="mt-3 font-[family-name:var(--font-serif)] text-[2.15rem] leading-tight text-[#4a2c2c] sm:text-[2.6rem]">
               Esta es una carta para el amor de mi vida
             </h1>
