@@ -62,7 +62,7 @@ export function LetterClose() {
           </motion.p>
         )}
         <p className="letter-hand mt-4 text-[1.7rem] text-[#8a4b4b]">
-          Y esto recién empieza...
+          Esto recién empieza...
         </p>
       </Reveal>
 
