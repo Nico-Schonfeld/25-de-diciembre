@@ -1,6 +1,10 @@
 "use client";
 
-import { MemoryPair, MemoryPhoto } from "@/components/letter/memory-photo";
+import {
+  MemoryGallery,
+  MemoryPair,
+  MemoryPhoto,
+} from "@/components/letter/memory-photo";
 import { MemoryVideo } from "@/components/letter/memory-video";
 import { Reveal } from "@/components/letter/reveal";
 import { RevealParagraph } from "@/components/letter/reveal-paragraph";
@@ -46,6 +50,15 @@ export function LetterChapter({ chapter, isFirst = false }: LetterChapterProps) 
                 key={`${chapter.id}-pair-${index}`}
                 photos={block.photos}
                 caption={block.caption}
+              />
+            );
+          }
+
+          if (block.type === "gallery") {
+            return (
+              <MemoryGallery
+                key={`${chapter.id}-gallery-${index}`}
+                photos={block.photos}
               />
             );
           }

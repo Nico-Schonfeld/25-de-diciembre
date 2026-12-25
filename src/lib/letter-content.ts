@@ -6,13 +6,17 @@ export type PhotoMemory = {
   caption?: string;
   tilt?: number;
   objectPosition?: string;
+  fit?: "cover" | "contain";
 };
 
 export type LetterBlock =
   | { type: "paragraph"; text: string }
   | { type: "photo"; photo: PhotoMemory }
   | { type: "pair"; photos: [PhotoMemory, PhotoMemory]; caption?: string }
+  | { type: "gallery"; photos: PhotoMemory[] }
   | { type: "video" };
+
+const foto = (name: string) => `/assets/fotos/${name}`;
 
 export type LetterChapter = {
   id: string;
@@ -50,8 +54,67 @@ export const LETTER_CHAPTERS: LetterChapter[] = [
         },
       },
       {
+        type: "pair",
+        photos: [
+          {
+            src: foto("WhatsApp Image 2026-12-24 at 22.59.46.jpeg"),
+            alt: "Selfie juntos junto al río",
+            width: 1280,
+            height: 720,
+            tilt: -1.5,
+          },
+          {
+            src: "/assets/memories/rio-beso-arriba.jpeg",
+            alt: "Un beso junto al río, desde arriba",
+            width: 1280,
+            height: 960,
+            tilt: 1.6,
+            objectPosition: "center 40%",
+          },
+        ],
+      },
+      {
+        type: "photo",
+        photo: {
+          src: foto("WhatsApp Image 2026-12-24 at 22.59.47 (2).jpeg"),
+          alt: "Juntos sobre las piedras junto al río",
+          width: 1280,
+          height: 960,
+          tilt: 1.1,
+        },
+      },
+      {
         type: "paragraph",
         text: "Hoy no solamente es Navidad, sino que también es nuestro primer mes juntos, y no se me ocurre una manera más linda de cerrar este año que celebrando que te tengo en mi vida. Entre tantas cosas que pueden pasar, tantas vueltas que da la vida y tantos caminos que podríamos haber tomado, qué lindo que los nuestros se hayan cruzado y que hoy estemos construyendo algo tan nuestro.",
+      },
+      {
+        type: "pair",
+        photos: [
+          {
+            src: "/assets/memories/calle-beso.jpeg",
+            alt: "Un beso en la calle",
+            width: 1280,
+            height: 720,
+            tilt: -1.3,
+          },
+          {
+            src: foto("WhatsApp Image 2026-12-24 at 22.59.48.jpeg"),
+            alt: "Selfie juntos en la calle",
+            width: 1280,
+            height: 720,
+            tilt: 1.4,
+          },
+        ],
+      },
+      {
+        type: "photo",
+        photo: {
+          src: foto("WhatsApp Image 2026-12-24 at 22.59.48 (2).jpeg"),
+          alt: "Mirándonos de cerca en la calle",
+          width: 1280,
+          height: 720,
+          tilt: -1,
+        },
       },
     ],
   },
@@ -76,6 +139,26 @@ export const LETTER_CHAPTERS: LetterChapter[] = [
         },
       },
       {
+        type: "pair",
+        photos: [
+          {
+            src: "/assets/memories/shopping-selfie.jpeg",
+            alt: "Selfie juntos en el shopping",
+            width: 1024,
+            height: 1280,
+            tilt: -1.7,
+          },
+          {
+            src: "/assets/memories/sombrero.jpeg",
+            alt: "Probándose un sombrero",
+            width: 720,
+            height: 1280,
+            tilt: 1.5,
+            objectPosition: "center 20%",
+          },
+        ],
+      },
+      {
         type: "paragraph",
         text: "Pero también quiero agradecerte por cómo sos conmigo. Por ser tan buena, tan dulce, tan detallista, tan compañera y por esa manera tan linda que tenés de demostrarme cuánto me amás. Gracias por cada mensajito, cada palabra, cada gesto y cada pequeña cosa que hacés para hacerme sentir querido. Gracias por dejarme entrar en tu vida, por abrirme tu corazón, por permitirme conocer a tu familia y por querer también formar parte de la mía. Para mí significa muchísimo que me hagas un lugar en tu mundo y que tengas ganas de que yo también sea parte de él.",
       },
@@ -97,6 +180,25 @@ export const LETTER_CHAPTERS: LetterChapter[] = [
             height: 906,
             tilt: 1.8,
             objectPosition: "center 30%",
+          },
+        ],
+      },
+      {
+        type: "pair",
+        photos: [
+          {
+            src: foto("WhatsApp Image 2026-12-24 at 22.59.54 (1).jpeg"),
+            alt: "Haciendo caras juntos",
+            width: 1280,
+            height: 960,
+            tilt: -1.4,
+          },
+          {
+            src: foto("WhatsApp Image 2026-12-24 at 22.59.56 (2).jpeg"),
+            alt: "Un beso de cerca",
+            width: 960,
+            height: 1280,
+            tilt: 1.6,
           },
         ],
       },
@@ -132,6 +234,43 @@ export const LETTER_CHAPTERS: LetterChapter[] = [
       },
       { type: "video" },
       {
+        type: "gallery",
+        photos: [
+          {
+            src: foto("WhatsApp Image 2026-12-24 at 22.59.49.jpeg"),
+            alt: "Una videollamada desde la cama",
+            width: 588,
+            height: 1280,
+            tilt: -1.2,
+            fit: "contain",
+          },
+          {
+            src: foto("WhatsApp Image 2026-12-24 at 22.59.57.jpeg"),
+            alt: "Una videollamada en la notebook",
+            width: 900,
+            height: 1600,
+            tilt: 1.3,
+            fit: "contain",
+          },
+          {
+            src: foto("WhatsApp Image 2026-12-24 at 22.59.57 (1).jpeg"),
+            alt: "Otra videollamada en la notebook",
+            width: 900,
+            height: 1600,
+            tilt: -1.5,
+            fit: "contain",
+          },
+          {
+            src: foto("WhatsApp Image 2026-12-24 at 22.59.58 (2).jpeg"),
+            alt: "Videollamada con una mueca",
+            width: 900,
+            height: 1600,
+            tilt: 1.1,
+            fit: "contain",
+          },
+        ],
+      },
+      {
         type: "pair",
         caption: "las tardes que sí pudimos compartir",
         photos: [
@@ -151,6 +290,36 @@ export const LETTER_CHAPTERS: LetterChapter[] = [
             objectPosition: "center 40%",
           },
         ],
+      },
+      {
+        type: "pair",
+        photos: [
+          {
+            src: "/assets/memories/recital.jpeg",
+            alt: "Juntos en un recital",
+            width: 960,
+            height: 1280,
+            tilt: -1.6,
+          },
+          {
+            src: foto("WhatsApp Image 2026-12-24 at 22.59.55 (2).jpeg"),
+            alt: "Sonriendo juntos en el recital",
+            width: 1280,
+            height: 960,
+            tilt: 1.4,
+          },
+        ],
+      },
+      {
+        type: "photo",
+        photo: {
+          src: foto("WhatsApp Image 2026-12-24 at 22.59.50 (1).jpeg"),
+          alt: "Una noche de recital juntos",
+          width: 1024,
+          height: 1280,
+          tilt: 1.1,
+          fit: "contain",
+        },
       },
       {
         type: "paragraph",
@@ -234,6 +403,26 @@ export const LETTER_CHAPTERS: LetterChapter[] = [
         ],
       },
       {
+        type: "pair",
+        photos: [
+          {
+            src: "/assets/memories/probador-espejo.jpeg",
+            alt: "Una selfie en el espejo de una tienda",
+            width: 1024,
+            height: 1280,
+            tilt: -1.5,
+          },
+          {
+            src: foto("WhatsApp Image 2026-12-24 at 22.59.53 (2).jpeg"),
+            alt: "Jugando en un arcade",
+            width: 720,
+            height: 1280,
+            tilt: 1.6,
+            objectPosition: "center 30%",
+          },
+        ],
+      },
+      {
         type: "paragraph",
         text: "Me encanta conocerte cada día un poquito más, descubrir tus detalles, tus ocurrencias, tus formas y todas esas pequeñas cosas que te hacen ser vos. Quiero seguir enamorándome de esas cosas, seguir compartiendo momentos y construyendo recuerdos con vos.",
       },
@@ -247,6 +436,75 @@ export const LETTER_CHAPTERS: LetterChapter[] = [
           caption: "vos, siendo vos",
           tilt: 1.4,
         },
+      },
+      {
+        type: "pair",
+        photos: [
+          {
+            src: "/assets/memories/mate-muecas.jpeg",
+            alt: "Haciendo muecas con el mate",
+            width: 1024,
+            height: 1280,
+            tilt: -1.4,
+          },
+          {
+            src: foto("WhatsApp Image 2026-12-24 at 22.59.52 (3).jpeg"),
+            alt: "Otra foto de muecas con el mate",
+            width: 720,
+            height: 1280,
+            tilt: 1.5,
+          },
+        ],
+      },
+      {
+        type: "photo",
+        photo: {
+          src: foto("WhatsApp Image 2026-12-24 at 22.59.53.jpeg"),
+          alt: "Tomando mate juntos en el pasto",
+          width: 720,
+          height: 1280,
+          tilt: -1.1,
+        },
+      },
+      {
+        type: "pair",
+        photos: [
+          {
+            src: foto("WhatsApp Image 2026-12-24 at 22.59.56.jpeg"),
+            alt: "Un abrazo frente al espejo",
+            width: 960,
+            height: 1280,
+            tilt: -1.6,
+          },
+          {
+            src: foto("WhatsApp Image 2026-12-24 at 22.59.58.jpeg"),
+            alt: "Un mimo en la cama",
+            width: 720,
+            height: 1280,
+            tilt: 1.3,
+            objectPosition: "center 35%",
+          },
+        ],
+      },
+      {
+        type: "pair",
+        photos: [
+          {
+            src: "/assets/memories/beso-cerca.jpeg",
+            alt: "Un beso de muy cerca",
+            width: 960,
+            height: 1280,
+            tilt: -1.2,
+          },
+          {
+            src: foto("WhatsApp Image 2026-12-24 at 22.59.55 (3).jpeg"),
+            alt: "Un beso acostados",
+            width: 900,
+            height: 1600,
+            tilt: 1.4,
+            objectPosition: "center 40%",
+          },
+        ],
       },
       {
         type: "paragraph",

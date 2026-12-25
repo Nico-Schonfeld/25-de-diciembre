@@ -32,13 +32,13 @@ export function LetterClose() {
                 style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
               >
                 <Image
-                  src={photo.src}
+                  src={encodeURI(photo.src)}
                   alt={photo.alt}
                   width={photo.width}
                   height={photo.height}
                   sizes="(max-width: 768px) calc(50vw - 1.6rem), 17rem"
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className={`h-full w-full ${photo.fit === "contain" ? "object-contain" : "object-cover"}`}
                 />
               </div>
             </figure>

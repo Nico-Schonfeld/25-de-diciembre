@@ -26,14 +26,14 @@ export function MemoryPhoto({
           style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
         >
           <Image
-            src={photo.src}
+            src={encodeURI(photo.src)}
             alt={photo.alt}
             width={photo.width}
             height={photo.height}
             sizes={sizes}
             preload={priority}
             loading={priority ? "eager" : "lazy"}
-            className="h-full w-full object-cover"
+            className={`h-full w-full ${photo.fit === "contain" ? "object-contain" : "object-cover"}`}
             style={{ objectPosition: photo.objectPosition ?? "center" }}
           />
         </div>
@@ -67,13 +67,13 @@ export function MemoryPair({ photos, caption }: MemoryPairProps) {
               style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
             >
               <Image
-                src={photo.src}
+                src={encodeURI(photo.src)}
                 alt={photo.alt}
                 width={photo.width}
                 height={photo.height}
                 sizes="(max-width: 768px) calc(50vw - 1.6rem), 17rem"
                 loading="lazy"
-                className="h-full w-full object-cover"
+                className={`h-full w-full ${photo.fit === "contain" ? "object-contain" : "object-cover"}`}
                 style={{ objectPosition: photo.objectPosition ?? "center" }}
               />
             </div>
@@ -85,6 +85,42 @@ export function MemoryPair({ photos, caption }: MemoryPairProps) {
           {caption}
         </p>
       ) : null}
+    </Reveal>
+  );
+}
+
+type MemoryGalleryProps = {
+  photos: PhotoMemory[];
+};
+
+export function MemoryGallery({ photos }: MemoryGalleryProps) {
+  return (
+    <Reveal className="my-8">
+      <div className="grid grid-cols-2 items-start gap-3">
+        {photos.map((photo) => (
+          <figure
+            key={photo.src}
+            className="memory-print"
+            style={{ transform: `rotate(${photo.tilt ?? 0}deg)` }}
+          >
+            <div
+              className="relative overflow-hidden rounded-[2px] bg-[#efe4d4]"
+              style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
+            >
+              <Image
+                src={encodeURI(photo.src)}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                sizes="(max-width: 768px) calc(50vw - 1.6rem), 17rem"
+                loading="lazy"
+                className={`h-full w-full ${photo.fit === "contain" ? "object-contain" : "object-cover"}`}
+                style={{ objectPosition: photo.objectPosition ?? "center" }}
+              />
+            </div>
+          </figure>
+        ))}
+      </div>
     </Reveal>
   );
 }
