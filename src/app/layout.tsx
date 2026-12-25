@@ -21,12 +21,46 @@ const hand = Caveat({
   display: "swap",
 });
 
+const title = "Esta es una carta para el amor de mi vida";
+const description =
+  "25 de diciembre · Nuestro primer mes. Feliz primer mes de novios, mi amor.";
+
+function getMetadataBase() {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return new URL(process.env.NEXT_PUBLIC_SITE_URL);
+  }
+
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return new URL(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+  }
+
+  if (process.env.VERCEL_URL) {
+    return new URL(`https://${process.env.VERCEL_URL}`);
+  }
+
+  return new URL("http://localhost:3000");
+}
+
 export const metadata: Metadata = {
-  title: "Una carta para vos",
-  description: "Un regalo para leer con calma.",
+  metadataBase: getMetadataBase(),
+  title,
+  description,
+  applicationName: "Nuestro primer mes",
   robots: {
     index: false,
     follow: false,
+  },
+  openGraph: {
+    title,
+    description,
+    locale: "es_AR",
+    type: "website",
+    siteName: "Nuestro primer mes",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
   },
 };
 

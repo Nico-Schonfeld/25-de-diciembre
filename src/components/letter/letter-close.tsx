@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { MemoryImage } from "@/components/letter/memory-photo";
 import { Reveal } from "@/components/letter/reveal";
 import { CLOSING_PHOTOS } from "@/lib/letter-content";
 
@@ -27,20 +27,10 @@ export function LetterClose() {
               className="memory-print"
               style={{ transform: `rotate(${photo.tilt ?? 0}deg)` }}
             >
-              <div
-                className="relative overflow-hidden rounded-[2px] bg-[#efe4d4]"
-                style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
-              >
-                <Image
-                  src={encodeURI(photo.src)}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  sizes="(max-width: 768px) calc(50vw - 1.6rem), 17rem"
-                  loading="lazy"
-                  className={`h-full w-full ${photo.fit === "contain" ? "object-contain" : "object-cover"}`}
-                />
-              </div>
+              <MemoryImage
+                photo={photo}
+                sizes="(max-width: 768px) calc(50vw - 1.6rem), 17rem"
+              />
             </figure>
           </Reveal>
         ))}

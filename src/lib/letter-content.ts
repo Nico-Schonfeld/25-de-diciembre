@@ -384,7 +384,7 @@ export const LETTER_CHAPTERS: LetterChapter[] = [
       },
       {
         type: "pair",
-        caption: "lo cotidiano, con vos",
+        caption: "Nuestras aventuras",
         photos: [
           {
             src: "/assets/memories/probador.jpeg",
