@@ -14,10 +14,10 @@ export function LetterExperience() {
         <Reveal>
           <header className="pt-6 pb-4 text-center">
             <p className="letter-hand text-[1.55rem] text-[#8a4b4b]">
-              para vos, mi amor
+              para vos mi amor
             </p>
             <h1 className="mt-3 font-[family-name:var(--font-serif)] text-[2.15rem] leading-tight text-[#4a2c2c] sm:text-[2.6rem]">
-              Una carta para Ceci
+              Esta es una carta para el amor de mi vida
             </h1>
             <p className="mt-3 font-[family-name:var(--font-serif)] text-[0.92rem] tracking-[0.14em] text-[#8a6a58] uppercase">
               25 de diciembre

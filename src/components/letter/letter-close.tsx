@@ -66,13 +66,6 @@ export function LetterClose() {
         </p>
       </Reveal>
 
-      <Reveal className="mt-8">
-        <p className="text-center font-[family-name:var(--font-serif)] text-[1.55rem] leading-snug text-[#5c2a32] italic sm:text-[1.8rem]">
-          Te elijo hoy, te voy a seguir eligiendo mañana y quiero seguir
-          eligiéndote todos los días que nos queden por delante.
-        </p>
-      </Reveal>
-
       <Reveal className="mt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] text-center">
         <p className="letter-hand text-[1.85rem] leading-tight text-[#8d3b45]">
           Feliz Navidad y feliz primer mes mi amor.

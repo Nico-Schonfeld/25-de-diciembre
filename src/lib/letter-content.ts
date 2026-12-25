@@ -211,7 +211,7 @@ export const LETTER_CHAPTERS: LetterChapter[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "También quiero que sepas que no espero que nuestra relación sea perfecta. Seguramente vamos a tener días buenos y otros no tanto, vamos a tener diferencias, momentos difíciles y muchas cosas que aprender el uno del otro. Pero quiero que siempre tengamos las ganas de hablar, escucharnos, entendernos y elegirnos. Quiero que podamos crecer juntos, acompañarnos en nuestros proyectos y ser ese lugar seguro al que siempre podamos volver.",
+        text: "Quiero que podamos crecer juntos, acompañarnos en nuestros proyectos y ser ese lugar seguro al que siempre podamos volver.",
       },
       {
         type: "pair",
@@ -284,7 +284,7 @@ export const LETTER_CHAPTERS: LetterChapter[] = [
       },
       {
         type: "paragraph",
-        text: "Te amo muchísimo, mi bonita. Te amo con todo mi corazón y, como diríamos nosotros, te amo con bronca jajaja. ❤️",
+        text: "Te amo muchísimo bonita.",
       },
       {
         type: "paragraph",
@@ -292,15 +292,15 @@ export const LETTER_CHAPTERS: LetterChapter[] = [
       },
       {
         type: "paragraph",
-        text: "Feliz Navidad y feliz primer mes, mi vida. Gracias por este primer mes tan lindo, por todo el amor que me das y por dejarme compartir esta historia con vos.",
+        text: "Feliz Navidad y feliz primer mes mi vida. Gracias por este primer mes tan lindo, por todo el amor que me das y por dejarme compartir esta historia con vos.",
       },
       {
         type: "paragraph",
-        text: "Te elijo hoy, te voy a seguir eligiendo mañana y quiero seguir eligiéndote todos los días que nos queden por delante.",
+        text: "Te elijo hoy, te voy a seguir eligiendo mañana y quiero seguir eligiendo el resto de mi vida.",
       },
       {
         type: "paragraph",
-        text: "Te amo con muuuucha bronca, mi novia hermosa!",
+        text: "Te amo con muuuucha bronca, MI NOVIA HERMOSA!",
       },
     ],
   },
